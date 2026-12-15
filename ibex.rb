@@ -5,37 +5,34 @@
 class Ibex < Formula
   desc "An iOS Backup Extraction Tool"
   homepage "https://github.com/initz3r0/ibex"
-  version "0.1.0"
+  version "0.1.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/initz3r0/ibex/releases/download/v0.1.0/ibex_0.1.0_darwin_amd64.tar.gz"
-      sha256 "44df9c02e90589c9abee821d77ea4b4801d79f8a938c9c7953c360768e4ffd8a"
+      url "https://github.com/initz3r0/ibex/releases/download/v0.1.1/ibex_0.1.1_darwin_amd64.tar.gz"
+      sha256 "8a144070fc448d8f8e92c65c847d4f8a28bc443f29e2636980bd433ace689636"
 
-      def install
+      define_method(:install) do
         bin.install "ibex"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/initz3r0/ibex/releases/download/v0.1.0/ibex_0.1.0_darwin_arm64.tar.gz"
-      sha256 "069174f90f7713257ab26330780c7e9435d8a37832b0114bfe7dd2ed1b0796c1"
+      url "https://github.com/initz3r0/ibex/releases/download/v0.1.1/ibex_0.1.1_darwin_arm64.tar.gz"
+      sha256 "a7dfbdc5a3f2b687ad2e5bbe45a436edd8f9dda2554fde5fceee79a899c8bfdb"
 
-      def install
+      define_method(:install) do
         bin.install "ibex"
       end
     end
   end
 
   on_linux do
-    if Hardware::CPU.intel?
-      if Hardware::CPU.is_64_bit?
-        url "https://github.com/initz3r0/ibex/releases/download/v0.1.0/ibex_0.1.0_linux_amd64.tar.gz"
-        sha256 "cb96e2e9450b163036c65dafb5014419efb6d86a4cd49287a5143e226c7ea9bc"
-
-        def install
-          bin.install "ibex"
-        end
+    if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
+      url "https://github.com/initz3r0/ibex/releases/download/v0.1.1/ibex_0.1.1_linux_amd64.tar.gz"
+      sha256 "bbb322062ca7bd2f6ec252cad23e31f75da540cd83c748737cc306576db3881b"
+      define_method(:install) do
+        bin.install "ibex"
       end
     end
   end
